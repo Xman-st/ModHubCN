@@ -1,5 +1,9 @@
 # ModHubCN — 深岩银河 Mod Hub 汉化（运行时版）
 
+> 项目地址：https://github.com/Xman-st/ModHubCN
+> 下载：https://github.com/Xman-st/ModHubCN/releases/latest
+
+
 基于 Mintcat 内置的 UE4SSL（UE4SS-Lite + QuickJS）运行，不修改游戏 pak、不改 `_Mods.pak`。
 通过定时扫描 Mod Hub 的控件树，把英文界面文本替换成中文，并把字体换成游戏自带含中文字形的 `Carbon`。
 
