@@ -62,3 +62,9 @@ install_modhubcn.bat
 - v0.14–v0.15：全量词典 + 名称 + 更多设置页；
 - v0.16–v0.17：字体字重修复、Title Case 词条、未命中文本采样；
 - v0.18–v0.19：撤掉会缺字的职业名翻译、补 SEDI 剩余行名、加 GetText 回退。
+
+## 参与维护
+
+新增词条、找漏翻文本、测试与提 PR 的流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+改完 `mod/ModHubCN/js/main.js` 后双击 `pack.bat` 重新生成 `ModHubCN.zip` 即可。
