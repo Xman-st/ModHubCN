@@ -68,3 +68,7 @@ install_modhubcn.bat
 新增词条、找漏翻文本、测试与提 PR 的流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 改完 `mod/ModHubCN/js/main.js` 后双击 `pack.bat` 重新生成 `ModHubCN.zip` 即可。
+
+## AI 声明
+
+本项目的 JS 脚本与中文词条在 AI 辅助下完成：脚本逻辑由 AI 编写并在真实游戏中反复测试，翻译由 AI 生成初稿后人工校对。仍可能存在错译、漏译，欢迎通过 Issue / PR 指出。
