@@ -1,0 +1,14 @@
+# 测试与临时产物
+test/
+tools/
+unpacked/
+mainfonts/
+*.log
+*.tmp
+strings_*.json
+todo_strings.txt
+program.cs
+
+# 系统
+Thumbs.db
+desktop.ini
