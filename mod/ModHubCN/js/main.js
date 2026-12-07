@@ -1,5 +1,5 @@
 /*
- * ModHubCN v0.20 - 全量词典 + 字体修复 + 打开即扫
+ * ModHubCN v0.22 - 全量词典 + 字体修复 + 打开即扫 + 沙盒
  * 在 v0.12 基础上补齐各 mod 设置页（Brighter Objects / Death Marker / Light Beam Beacon /
  * BFV Killstreak / Better Explosion Range Indicator / Damage Meter 等）的界面文本。
  * mod 名称、作者名、内部标识保持英文原样。
@@ -368,6 +368,38 @@ var DICT = {
   "SCALE X": "缩放 X", "SCALE Y": "缩放 Y", "INFO": "信息",
   "SPAWNFAILSAFE": "生成失败保护",
 
+  /* ---- Sandbox Utilities / Logger ---- */
+  "Sandbox Utilities": "沙盒工具",
+  "Sandbox": "沙盒", "Public": "公开", "Solo": "单人", "Select": "选择",
+  "Change using Custom Difficulty": "使用自定义难度修改",
+  "Space Rig": "太空站", "Mission": "任务", "Loadout": "配装",
+  "Menus": "菜单", "Creative": "创造",
+  "Call drop pod": "呼叫空降舱", "Create sandbox": "创建沙盒",
+  "Enable drop pod button on mule": "在矿骡上启用空降舱按钮",
+  "Full Bright": "全亮", "Invulnerability": "无敌",
+  "Kill all enemies": "击杀所有敌人", "Resupply/Heal": "补给/治疗",
+  "Revive self": "自我复活", "Spawn wave": "生成虫潮",
+  "Open assignments": "打开任务板", "Open bar": "打开酒吧",
+  "Open cheat terminal": "打开作弊终端", "Open deep dive terminal": "打开深潜终端",
+  "Open equipment terminal": "打开装备终端", "Open forge": "打开锻造台",
+  "Open mineral trade": "打开矿物交易", "Open promotion terminal": "打开晋升终端",
+  "Open server list": "打开服务器列表", "Open shop": "打开商店",
+  "Free Cam FOV": "自由视角 FOV",
+  "Free Cam Mouse Sensitivity": "自由视角鼠标灵敏度",
+  "Free Cam Pan Sensitivity": "自由视角平移灵敏度",
+  "Placement offset": "放置偏移", "Placement scale": "放置缩放",
+  "WORK IN PROGRESS -- USE AT OWN RISK": "施工中 -- 风险自负",
+  "Logger": "日志", "Clear log": "清空日志", "Filter...": "筛选...",
+
+  /* ---- 沙盒工具 补充 ---- */
+  "Enemy spawning:": "敌人生成：", "Enemy Descriptor": "敌人描述符",
+  "Quantity": "数量", "Disable AI": "禁用 AI", "Elite": "精英",
+  "Spawn on ping": "在标记点生成", "Spawn on waypoint": "在路径点生成",
+  "Return to Space Rig": "返回太空站",
+  "Selected Carver:": "已选挖掘体：", "Selected Material:": "已选材料：",
+  "Carver": "挖掘体", "Spawner": "生成器", "Inspector": "检查器",
+  "SplineCarver": "样条挖掘体", "Sphere": "球体", "Plane": "平面",
+
   /* ---- 状态效果持续时间 / DRGLib 覆盖层 ---- */
   "TOGGLE DURATIONS": "切换持续时间", "BAR STYLE": "条样式", "PRETTY": "漂亮",
   "BACKGROUND VALUE": "背景数值", "BACKGROUND OPACITY": "背景不透明度",
@@ -396,13 +428,28 @@ var DICT = {
   "Active profile: X": "活动配置: X", "Overlay": "覆盖层", "profile": "配置"
 };
 
+var ARROW_RE = /^[\u2190-\u21FF\s]+|[\u2190-\u21FF\s]+$/g;
+
 function translate(text) {
-  var key = String(text).trim();
+  var key = String(text).replace(/\u00a0/g, " ").trim();
   if (!key) return null;
   if (Object.prototype.hasOwnProperty.call(DICT, key)) return DICT[key];
+  var core = key.replace(ARROW_RE, "");
+  if (core && core !== key && Object.prototype.hasOwnProperty.call(DICT, core)) {
+    var pre = key.slice(0, key.indexOf(core));
+    var post = key.slice(key.indexOf(core) + core.length);
+    return pre + DICT[core] + post;
+  }
   if (key.indexOf("Version: ") === 0) return "版本: " + key.slice(9);
   var m = key.match(/^\(Current: (\d+)\)$/);
   if (m) return "(当前: " + m[1] + ")";
+  var rv = key.match(/^Room Viewer \((\d+)-(\d+)\)$/);
+  if (rv) return "房间查看器 (" + rv[1] + "-" + rv[2] + ")";
+  var sh = key.match(/^Showing (\d+) out of (\d+)$/);
+  if (sh) return "显示 " + sh[1] + " / 共 " + sh[2];
+  if (key.indexOf("Start selected mission") === 0) {
+    return "开始所选任务" + key.slice("Start selected mission".length);
+  }
   return null;
 }
 
@@ -605,6 +652,6 @@ function scan() {
   }
 }
 
-log("v0.20 start, dict=" + Object.keys(DICT).length);
+log("v0.23 start, dict=" + Object.keys(DICT).length);
 setTimeout(scan, 2000);
 setInterval(scan, 200);

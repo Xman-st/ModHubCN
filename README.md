@@ -2,6 +2,7 @@
 
 > 项目地址：https://github.com/Xman-st/ModHubCN
 > 下载：https://github.com/Xman-st/ModHubCN/releases/latest
+> 当前版本：v0.23
 
 
 基于 Mintcat 内置的 UE4SSL（UE4SS-Lite + QuickJS）运行，不修改游戏 pak、不改 `_Mods.pak`。
