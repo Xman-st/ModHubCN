@@ -1,5 +1,5 @@
 /*
- * ModHubCN v0.22 - 全量词典 + 字体修复 + 打开即扫 + 沙盒
+ * ModHubCN v0.24 - 修复失效控件崩溃
  * 在 v0.12 基础上补齐各 mod 设置页（Brighter Objects / Death Marker / Light Beam Beacon /
  * BFV Killstreak / Better Explosion Range Indicator / Damage Meter 等）的界面文本。
  * mod 名称、作者名、内部标识保持英文原样。
@@ -390,6 +390,7 @@ var DICT = {
   "Placement offset": "放置偏移", "Placement scale": "放置缩放",
   "WORK IN PROGRESS -- USE AT OWN RISK": "施工中 -- 风险自负",
   "Logger": "日志", "Clear log": "清空日志", "Filter...": "筛选...",
+  "Radar Enabled": "雷达已启用", "SPECTATE EXTRAS": "观战附加功能",
 
   /* ---- 沙盒工具 补充 ---- */
   "Enemy spawning:": "敌人生成：", "Enemy Descriptor": "敌人描述符",
@@ -584,6 +585,16 @@ function enqueueChildren(w) {
 
 function processOne(w) {
   count++;
+  var fullName = "";
+  try {
+    fullName = String(w.GetFullName());
+  } catch (e0) {
+    fullName = "";
+  }
+  if (fullName && fullName.indexOf("TextBlock") === -1) {
+    enqueueChildren(w);
+    return;
+  }
   var raw = null;
   try {
     raw = GetProperty(w, "Text");
@@ -597,12 +608,6 @@ function processOne(w) {
     } catch (e2) {
       text = "";
     }
-  }
-  if (!text || text === "null") {
-    try {
-      var t2 = CallFunction(w, "GetText");
-      if (t2 != null) text = String(t2);
-    } catch (e3) {}
   }
   if (text === "null" || text === "undefined") text = "";
   if (text) {
@@ -626,11 +631,18 @@ function processOne(w) {
 }
 
 var lastRootAddr = null;
+var roundRootAddr = null;
 
 function scan() {
   var root = findRoot();
   var ra = root ? addr(root) : null;
   var fresh = root && ra !== lastRootAddr;
+  if (ra !== roundRootAddr && queue.length) {
+    // 控件树被销毁/重建：丢弃旧队列，避免访问失效的 TextBlock
+    queue = [];
+    seen = {};
+    lastRoundDone = 0;
+  }
   if (!queue.length) {
     if (fresh) {
       lastRootAddr = ra;
@@ -639,6 +651,7 @@ function scan() {
       return;
     }
     if (!beginRound()) return;
+    roundRootAddr = ra;
   }
   var n = 0;
   while (queue.length && n < 60) {
@@ -652,6 +665,6 @@ function scan() {
   }
 }
 
-log("v0.23 start, dict=" + Object.keys(DICT).length);
+log("v0.24 start, dict=" + Object.keys(DICT).length);
 setTimeout(scan, 2000);
 setInterval(scan, 200);
