@@ -1,6 +1,7 @@
 # 测试与临时产物
 test/
-tools/
+**/tools/*
+!/tools/build.py
 unpacked/
 mainfonts/
 *.log

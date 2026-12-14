@@ -1,0 +1,8 @@
+# Keep the generated script byte-identical to js/main.js inside the ZIP.
+/mod/ModHubCN/js/main.js text eol=lf
+/src/main.js text eol=lf
+/dict/*.json text eol=lf
+/tools/build.py text eol=lf
+/ModHubCN.zip binary
+/pack.bat text eol=crlf
+/pack.ps1 text eol=crlf

@@ -1,0 +1,9 @@
+{
+  "toggleKey": "I",
+  "toggleModifiers": {
+    "ctrl": false,
+    "shift": false,
+    "alt": false
+  },
+  "translateModNames": true
+}

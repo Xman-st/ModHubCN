@@ -1,18 +1,22 @@
 param(
     [string]$Root = $PSScriptRoot
 )
-$src = Join-Path $Root 'mod\ModHubCN\js\main.js'
-$zip = Join-Path $Root 'ModHubCN.zip'
-if (-not (Test-Path $src)) {
-    Write-Host "找不到 $src"
-    exit 1
+$ErrorActionPreference = 'Stop'
+$build = Join-Path $Root 'tools/build.py'
+if (-not (Test-Path -LiteralPath $build -PathType Leaf)) {
+    throw "Cannot find $build"
 }
-if (Test-Path $zip) { Remove-Item $zip -Force }
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-$archive = [System.IO.Compression.ZipFile]::Open($zip, 'Create')
-try {
-    [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $src, 'js/main.js') | Out-Null
-} finally {
-    $archive.Dispose()
+
+# Windows PowerShell 5.1 reads this file as ANSI. Use ASCII only.
+# A Python on PATH may work even when the py.exe launcher has no registry entry.
+$python = Get-Command python, python3 -CommandType Application -ErrorAction SilentlyContinue |
+    Where-Object { $_.Source -notlike '*\Microsoft\WindowsApps\python*.exe' } |
+    Select-Object -First 1
+if ($python) {
+    & $python.Source -B $build --zip
+} elseif (Get-Command py.exe -CommandType Application -ErrorAction SilentlyContinue) {
+    & py.exe -3 -B $build --zip
+} else {
+    throw 'Python 3.8+ is required to build ModHubCN.'
 }
-Write-Host "已生成 $zip"
+exit $LASTEXITCODE
