@@ -85,3 +85,7 @@ v0.30 同时支持 `LoadMap` 前后钩子与《深岩银河》太空站 ↔ 任�
 ## 反馈与维护
 
 游戏或模组更新后可能新增未收录的文本。欢迎提交 [Issue](https://github.com/Xman-st/ModHubCN/issues)，附页面截图、游戏与 MintCat 版本、相关的 `unknown:` 日志片段。脚本和译文有 AI 辅助，欢迎纠错。新增词条、打包、测试和提交 PR 的步骤见 [贡献指南](CONTRIBUTING.md)。
+
+## 致谢
+
+- 感谢 [@luguo-lg](https://github.com/luguo-lg) 提交的 PR #1：v0.30 的运行时引擎重构、官方简中词典校对、离线测试与构建脚本。
